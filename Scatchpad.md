@@ -8,12 +8,20 @@ Apple likes to use a particular SET/CLR register pair style:
 ## Registers
 
 | Address       | Bits | Name                | Description   
-|     ---       |  :-: |       :--           |     --:       
+|     :--       |  :-: |       :--           |     :--       
 | 0x23b100000   | 32   |                     |
-| 0x23b100010   | 32   | GLOBAL_CFG?         |   global block  
-| 0x23b100010   | 32   | GLOBAL_CFG?         |   global block  
-| 0x23b100010   | 32   | GLOBAL_CFG?         |   global block  
-| 0x23b100010   | 32   | GLOBAL_CFG?         |   global block  
+| 0x23b100010   | 32   | GLOBAL_CFG?         |   (impl bits: f8fffff1)
+| 0x23b102000   | 32   |                     |   interrupt acks, IPIs, etc  
+| 0x23b102004   | 32   | IRQ_REASON          |   
+| 0x23b102008   | 32   | IPI_FLAG_SET        | 
+| 0x23b10200c   | 32   | IPI_FLAG_CLR        | 
+| 0x23b102024   | 32   | IPI_MASK_SET        | 
+| 0x23b102028   | 32   | IPI_MASK_CLR        | 
+| 0x23b103000   | 32   | IRQ_TGT             |   1 per reg, CPU bitfield each reg  
+| 0x23b104000   | 32   | SW_GEN_SET          |   bitfields 
+| 0x23b104080   | 32   | SW_GEN_CLR          |   bitfields  
+| 0x23b104100   | 32   | IRQ_MASK_SET        |     
+| 0x23b104180   | 32   | IRQ_MASK_CLR        |    
 
 ```
 0000~ global stuff
